@@ -14,23 +14,26 @@
 
   <style>
     /* ── Reset ─────────────────────────────────────── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
 
     /* ── Root ──────────────────────────────────────── */
     :root {
-      --blue-1:  #0B82D2;
-      --blue-2:  #096FB3;
-      --cyan:    #0AC4E0;
-      --text:    #324F73;
-      --muted:   #8EA2BD;
-      --border:  #DDE BF3;
-      --bg:      #F3F8FB;
-      --white:   #FFFFFF;
+      --blue-1: #0B82D2;
+      --blue-2: #096FB3;
+      --cyan: #0AC4E0;
+      --text: #324F73;
+      --muted: #8EA2BD;
+      --bg: #F3F8FB;
       --success: #49B87D;
-      --r-card:  28px;
+      --r-card: 28px;
     }
 
-    html, body {
+    html,
+    body {
       min-height: 100vh;
       font-family: 'Poppins', sans-serif;
       background: var(--bg);
@@ -48,46 +51,66 @@
       position: fixed;
       border-radius: 50%;
       filter: blur(80px);
-      opacity: .35;
+      opacity: 0.35;
       pointer-events: none;
       animation: drift 10s ease-in-out infinite alternate;
     }
+
     body::before {
-      width: 520px; height: 520px;
+      width: 520px;
+      height: 520px;
       background: radial-gradient(circle, #0AC4E0 0%, #0B82D2 100%);
-      top: -160px; left: -160px;
+      top: -160px;
+      left: -160px;
     }
+
     body::after {
-      width: 420px; height: 420px;
+      width: 420px;
+      height: 420px;
       background: radial-gradient(circle, #096FB3 0%, #0AC4E0 100%);
-      bottom: -120px; right: -120px;
+      bottom: -120px;
+      right: -120px;
       animation-delay: -5s;
     }
+
     @keyframes drift {
-      from { transform: translate(0,0) scale(1); }
-      to   { transform: translate(30px, 20px) scale(1.06); }
+      from {
+        transform: translate(0, 0) scale(1);
+      }
+
+      to {
+        transform: translate(30px, 20px) scale(1.06);
+      }
     }
 
     /* ── Card ──────────────────────────────────────── */
     .card {
       position: relative;
-      background: rgba(255,255,255,.82);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1.5px solid rgba(255,255,255,.70);
+      border: 1.5px solid rgba(255, 255, 255, 0.7);
       border-radius: var(--r-card);
       box-shadow:
-        0 20px 60px rgba(10,196,224,.12),
-        0 4px 16px rgba(11,130,210,.08);
+        0 20px 60px rgba(10, 196, 224, 0.12),
+        0 4px 16px rgba(11, 130, 210, 0.08);
       padding: 48px 44px 40px;
       max-width: 480px;
       width: 100%;
       text-align: center;
-      animation: slideUp .6s cubic-bezier(.22,.61,.36,1) both;
+      animation: slideUp 0.6s cubic-bezier(.22, .61, .36, 1) both;
     }
+
     @keyframes slideUp {
-      from { opacity: 0; transform: translateY(32px); }
-      to   { opacity: 1; transform: translateY(0); }
+      from {
+        opacity: 0;
+        transform: translateY(32px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
 
     /* ── Logo ──────────────────────────────────────── */
@@ -105,7 +128,8 @@
 
     /* ── Check circle ──────────────────────────────── */
     .check-wrap {
-      width: 90px; height: 90px;
+      width: 90px;
+      height: 90px;
       border-radius: 50%;
       background: linear-gradient(135deg, #49B87D22 0%, #49B87D44 100%);
       border: 2px solid #49B87D55;
@@ -113,14 +137,24 @@
       align-items: center;
       justify-content: center;
       margin: 0 auto 28px;
-      animation: popIn .5s .3s cubic-bezier(.34,1.56,.64,1) both;
+      animation: popIn 0.5s 0.3s cubic-bezier(.34, 1.56, .64, 1) both;
     }
+
     @keyframes popIn {
-      from { opacity: 0; transform: scale(.4); }
-      to   { opacity: 1; transform: scale(1); }
+      from {
+        opacity: 0;
+        transform: scale(0.4);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
     }
+
     .check-wrap svg {
-      width: 44px; height: 44px;
+      width: 44px;
+      height: 44px;
     }
 
     /* ── Headings ──────────────────────────────────── */
@@ -128,10 +162,11 @@
       font-size: 28px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -.4px;
+      letter-spacing: -0.4px;
       line-height: 1.2;
       margin-bottom: 10px;
     }
+
     h1 span {
       background: linear-gradient(90deg, #0B82D2, #0AC4E0);
       -webkit-background-clip: text;
@@ -157,28 +192,36 @@
     .steps {
       list-style: none;
       text-align: left;
-      margin-bottom: 32px;
+      margin-bottom: 10px;
     }
+
     .steps li {
       display: flex;
       align-items: flex-start;
       gap: 14px;
       padding: 12px 0;
-      border-bottom: 1px solid rgba(0,0,0,.05);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
-    .steps li:last-child { border-bottom: none; }
+
+    .steps li:last-child {
+      border-bottom: none;
+    }
 
     .step-num {
       flex-shrink: 0;
-      width: 28px; height: 28px;
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0B82D2, #0AC4E0);
       color: #fff;
       font-size: 12px;
       font-weight: 700;
-      display: flex; align-items: center; justify-content: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       margin-top: 1px;
     }
+
     .step-text strong {
       display: block;
       font-size: 14px;
@@ -186,41 +229,12 @@
       color: var(--text);
       margin-bottom: 2px;
     }
+
     .step-text span {
       font-size: 13px;
       color: var(--muted);
       line-height: 1.5;
     }
-
-    /* ── CTA button ────────────────────────────────── */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      width: 100%;
-      padding: 16px 24px;
-      border-radius: 18px;
-      border: none;
-      cursor: pointer;
-      font-family: 'Poppins', sans-serif;
-      font-size: 15px;
-      font-weight: 700;
-      color: #fff;
-      background: linear-gradient(90deg, #0B82D2, #096FB3, #0AC4E0);
-      background-size: 200% 100%;
-      background-position: left center;
-      box-shadow: 0 6px 20px rgba(11,130,210,.30);
-      text-decoration: none;
-      transition: background-position .4s ease, box-shadow .3s ease, transform .15s ease;
-      margin-bottom: 14px;
-    }
-    .btn:hover {
-      background-position: right center;
-      box-shadow: 0 10px 30px rgba(10,196,224,.35);
-      transform: translateY(-2px);
-    }
-    .btn:active { transform: translateY(0); }
 
     /* ── Footer note ───────────────────────────────── */
     .footer-note {
@@ -229,12 +243,16 @@
       line-height: 1.6;
       margin-top: 24px;
     }
+
     .footer-note a {
       color: #0B82D2;
       text-decoration: none;
       font-weight: 600;
     }
-    .footer-note a:hover { text-decoration: underline; }
+
+    .footer-note a:hover {
+      text-decoration: underline;
+    }
 
     /* ── Confetti ──────────────────────────────────── */
     .confetti-wrapper {
@@ -243,6 +261,7 @@
       pointer-events: none;
       overflow: hidden;
     }
+
     .confetti-piece {
       position: absolute;
       width: 10px;
@@ -252,18 +271,32 @@
       opacity: 0;
       animation: fall var(--dur, 3s) var(--delay, 0s) ease-in both;
     }
+
     @keyframes fall {
-      0%   { opacity: 1; transform: translateY(0) rotate(0deg); }
-      100% { opacity: 0; transform: translateY(110vh) rotate(720deg); }
+      0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+      }
+
+      100% {
+        opacity: 0;
+        transform: translateY(110vh) rotate(720deg);
+      }
     }
 
     /* ── Mobile ────────────────────────────────────── */
     @media (max-width: 480px) {
-      .card { padding: 36px 28px 32px; }
-      h1    { font-size: 24px; }
+      .card {
+        padding: 36px 28px 32px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <!-- Confetti -->
@@ -278,21 +311,20 @@
     <!-- Check icon -->
     <div class="check-wrap">
       <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="22" cy="22" r="21" stroke="#49B87D" stroke-width="2"/>
-        <path
-          d="M13 22.5L19.5 29L31 16"
-          stroke="#49B87D"
-          stroke-width="2.8"
-          stroke-linecap="round"
-          stroke-linejoin="round"
-        />
+        <circle cx="22" cy="22" r="21" stroke="#49B87D" stroke-width="2" />
+        <path d="M13 22.5L19.5 29L31 16" stroke="#49B87D" stroke-width="2.8"
+          stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </div>
 
     <!-- Title -->
-    <h1>Thank You! 🎉<br/><span>You're all set.</span></h1>
+    <h1>
+      Thank You! 🎉<br />
+      <span>You're all set.</span>
+    </h1>
+
     <p class="subtitle">
-      Your email has been confirmed successfully.<br/>
+      Your email has been confirmed successfully.<br />
       Welcome to <strong>Able+</strong> — your account is ready to use.
     </p>
 
@@ -307,6 +339,7 @@
           <span>Launch the app on your phone.</span>
         </div>
       </li>
+
       <li>
         <div class="step-num">2</div>
         <div class="step-text">
@@ -314,6 +347,7 @@
           <span>Use the email and password you registered with.</span>
         </div>
       </li>
+
       <li>
         <div class="step-num">3</div>
         <div class="step-text">
@@ -323,52 +357,41 @@
       </li>
     </ul>
 
-    <!-- CTA -->
-    <a href="#" class="btn" id="openAppBtn">
-      <!-- Phone icon -->
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-        <rect x="5" y="2" width="14" height="20" rx="2"/>
-        <circle cx="12" cy="17" r="1" fill="currentColor" stroke="none"/>
-      </svg>
-      Open Able+ App
-    </a>
-
     <!-- Footer -->
     <p class="footer-note">
       Didn't create an account?
       <a href="mailto:support@ableplus.app">Contact Support</a>
     </p>
 
-  </div><!-- /card -->
+  </div>
 
   <script>
     /* ── Confetti generator ───────────────────────── */
     (function () {
-      const colors = ['#0B82D2','#0AC4E0','#49B87D','#F0B156','#096FB3','#7BD8E8'];
+      const colors = ['#0B82D2', '#0AC4E0', '#49B87D', '#F0B156', '#096FB3', '#7BD8E8'];
       const wrapper = document.getElementById('confetti');
       const count = 55;
 
       for (let i = 0; i < count; i++) {
         const el = document.createElement('div');
+
         el.classList.add('confetti-piece');
-        el.style.setProperty('--dur',   (2.4 + Math.random() * 2) + 's');
+
+        el.style.setProperty('--dur', (2.4 + Math.random() * 2) + 's');
         el.style.setProperty('--delay', (Math.random() * 1.5) + 's');
-        el.style.left            = Math.random() * 100 + 'vw';
-        el.style.width           = (7 + Math.random() * 8) + 'px';
-        el.style.height          = (7 + Math.random() * 8) + 'px';
-        el.style.borderRadius    = Math.random() > .5 ? '50%' : '2px';
-        el.style.background      = colors[Math.floor(Math.random() * colors.length)];
+
+        el.style.left = Math.random() * 100 + 'vw';
+        el.style.width = (7 + Math.random() * 8) + 'px';
+        el.style.height = (7 + Math.random() * 8) + 'px';
+
+        el.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+
+        el.style.background =
+          colors[Math.floor(Math.random() * colors.length)];
+
         wrapper.appendChild(el);
       }
     })();
-
-    /* ── Open app deep link ───────────────────────── */
-    document.getElementById('openAppBtn').addEventListener('click', function (e) {
-      e.preventDefault();
-      // Deep link — غيّر "ableplus" لاسم الـ scheme تاع تطبيقك
-      window.location.href = 'ableplus://login';
-      // Fallback: لو ما فتح التطبيق بعد ثانيتين، ما بيصير شي
-    });
   </script>
 
 </body>
