@@ -34,22 +34,23 @@
     }
 
     html,
-    body {
-      min-height: 100vh;
-      font-family: 'Poppins', sans-serif;
-      background: linear-gradient(
-        135deg,
-        #EEF7FF 0%,
-        #DFF2FF 50%,
-        #F6FBFF 100%
-      );
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
-      overflow: hidden;
-    }
+body {
+  min-height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(
+    135deg,
+    #EEF7FF 0%,
+    #DFF2FF 50%,
+    #F6FBFF 100%
+  );
+  color: var(--text);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  overflow-x: hidden;
+  overflow-y: auto;
+}
 
     /* ── Animated background blobs ─────────────────── */
     body::before,
