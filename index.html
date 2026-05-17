@@ -14,7 +14,9 @@
 
   <style>
     /* ── Reset ─────────────────────────────────────── */
-    *, *::before, *::after {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -27,7 +29,6 @@
       --cyan: #0AC4E0;
       --text: #324F73;
       --muted: #8EA2BD;
-      --bg: #F3F8FB;
       --success: #49B87D;
       --r-card: 28px;
     }
@@ -36,12 +37,18 @@
     body {
       min-height: 100vh;
       font-family: 'Poppins', sans-serif;
-      background: var(--bg);
+      background: linear-gradient(
+        135deg,
+        #EEF7FF 0%,
+        #DFF2FF 50%,
+        #F6FBFF 100%
+      );
       color: var(--text);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
+      overflow: hidden;
     }
 
     /* ── Animated background blobs ─────────────────── */
@@ -50,27 +57,27 @@
       content: '';
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
-      opacity: 0.35;
+      filter: blur(90px);
+      opacity: 0.22;
       pointer-events: none;
-      animation: drift 10s ease-in-out infinite alternate;
+      animation: drift 12s ease-in-out infinite alternate;
     }
 
     body::before {
       width: 520px;
       height: 520px;
       background: radial-gradient(circle, #0AC4E0 0%, #0B82D2 100%);
-      top: -160px;
-      left: -160px;
+      top: -180px;
+      left: -180px;
     }
 
     body::after {
       width: 420px;
       height: 420px;
       background: radial-gradient(circle, #096FB3 0%, #0AC4E0 100%);
-      bottom: -120px;
-      right: -120px;
-      animation-delay: -5s;
+      bottom: -140px;
+      right: -140px;
+      animation-delay: -6s;
     }
 
     @keyframes drift {
@@ -79,32 +86,32 @@
       }
 
       to {
-        transform: translate(30px, 20px) scale(1.06);
+        transform: translate(35px, 20px) scale(1.08);
       }
     }
 
     /* ── Card ──────────────────────────────────────── */
     .card {
       position: relative;
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.92);
       backdrop-filter: blur(24px);
       -webkit-backdrop-filter: blur(24px);
-      border: 1.5px solid rgba(255, 255, 255, 0.7);
+      border: 1.5px solid rgba(255, 255, 255, 0.75);
       border-radius: var(--r-card);
       box-shadow:
-        0 20px 60px rgba(10, 196, 224, 0.12),
-        0 4px 16px rgba(11, 130, 210, 0.08);
-      padding: 48px 44px 40px;
-      max-width: 480px;
+        0 18px 45px rgba(11, 130, 210, 0.10),
+        0 6px 18px rgba(10, 196, 224, 0.08);
+      padding: 52px 46px 44px;
+      max-width: 500px;
       width: 100%;
       text-align: center;
-      animation: slideUp 0.6s cubic-bezier(.22, .61, .36, 1) both;
+      animation: slideUp 0.7s cubic-bezier(.22, .61, .36, 1) both;
     }
 
     @keyframes slideUp {
       from {
         opacity: 0;
-        transform: translateY(32px);
+        transform: translateY(35px);
       }
 
       to {
@@ -115,35 +122,39 @@
 
     /* ── Logo ──────────────────────────────────────── */
     .logo {
-      font-size: 26px;
+      font-size: 28px;
       font-weight: 800;
       background: linear-gradient(90deg, #0B82D2, #0AC4E0);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
-      letter-spacing: -0.5px;
-      margin-bottom: 28px;
+      letter-spacing: -0.6px;
+      margin-bottom: 30px;
       display: block;
     }
 
     /* ── Check circle ──────────────────────────────── */
     .check-wrap {
-      width: 90px;
-      height: 90px;
+      width: 95px;
+      height: 95px;
       border-radius: 50%;
-      background: linear-gradient(135deg, #49B87D22 0%, #49B87D44 100%);
-      border: 2px solid #49B87D55;
+      background: linear-gradient(
+        135deg,
+        rgba(73, 184, 125, 0.12) 0%,
+        rgba(73, 184, 125, 0.24) 100%
+      );
+      border: 2px solid rgba(73, 184, 125, 0.28);
       display: flex;
       align-items: center;
       justify-content: center;
-      margin: 0 auto 28px;
-      animation: popIn 0.5s 0.3s cubic-bezier(.34, 1.56, .64, 1) both;
+      margin: 0 auto 30px;
+      animation: popIn 0.55s 0.3s cubic-bezier(.34, 1.56, .64, 1) both;
     }
 
     @keyframes popIn {
       from {
         opacity: 0;
-        transform: scale(0.4);
+        transform: scale(0.45);
       }
 
       to {
@@ -153,18 +164,18 @@
     }
 
     .check-wrap svg {
-      width: 44px;
-      height: 44px;
+      width: 46px;
+      height: 46px;
     }
 
     /* ── Headings ──────────────────────────────────── */
     h1 {
-      font-size: 28px;
+      font-size: 30px;
       font-weight: 800;
       color: var(--text);
-      letter-spacing: -0.4px;
-      line-height: 1.2;
-      margin-bottom: 10px;
+      letter-spacing: -0.5px;
+      line-height: 1.25;
+      margin-bottom: 12px;
     }
 
     h1 span {
@@ -177,40 +188,45 @@
     .subtitle {
       font-size: 15px;
       color: var(--muted);
-      line-height: 1.65;
-      margin-bottom: 32px;
+      line-height: 1.8;
+      margin-bottom: 34px;
     }
 
     /* ── Divider ───────────────────────────────────── */
     .divider {
       height: 1px;
-      background: linear-gradient(90deg, transparent, #DDE8F3, transparent);
-      margin: 0 0 28px;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(11, 130, 210, 0.14),
+        transparent
+      );
+      margin-bottom: 30px;
     }
 
     /* ── Steps ─────────────────────────────────────── */
     .steps {
       list-style: none;
       text-align: left;
-      margin-bottom: 10px;
     }
 
     .steps li {
       display: flex;
       align-items: flex-start;
       gap: 14px;
-      padding: 12px 0;
+      padding: 14px 0;
       border-bottom: 1px solid rgba(0, 0, 0, 0.05);
     }
 
     .steps li:last-child {
       border-bottom: none;
+      padding-bottom: 0;
     }
 
     .step-num {
       flex-shrink: 0;
-      width: 28px;
-      height: 28px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
       background: linear-gradient(135deg, #0B82D2, #0AC4E0);
       color: #fff;
@@ -219,7 +235,8 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-top: 1px;
+      margin-top: 2px;
+      box-shadow: 0 4px 10px rgba(11, 130, 210, 0.18);
     }
 
     .step-text strong {
@@ -227,31 +244,13 @@
       font-size: 14px;
       font-weight: 600;
       color: var(--text);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
 
     .step-text span {
       font-size: 13px;
       color: var(--muted);
-      line-height: 1.5;
-    }
-
-    /* ── Footer note ───────────────────────────────── */
-    .footer-note {
-      font-size: 12px;
-      color: var(--muted);
       line-height: 1.6;
-      margin-top: 24px;
-    }
-
-    .footer-note a {
-      color: #0B82D2;
-      text-decoration: none;
-      font-weight: 600;
-    }
-
-    .footer-note a:hover {
-      text-decoration: underline;
     }
 
     /* ── Confetti ──────────────────────────────────── */
@@ -287,11 +286,15 @@
     /* ── Mobile ────────────────────────────────────── */
     @media (max-width: 480px) {
       .card {
-        padding: 36px 28px 32px;
+        padding: 38px 28px 34px;
       }
 
       h1 {
         font-size: 24px;
+      }
+
+      .subtitle {
+        font-size: 14px;
       }
     }
   </style>
@@ -312,8 +315,13 @@
     <div class="check-wrap">
       <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="22" cy="22" r="21" stroke="#49B87D" stroke-width="2" />
-        <path d="M13 22.5L19.5 29L31 16" stroke="#49B87D" stroke-width="2.8"
-          stroke-linecap="round" stroke-linejoin="round" />
+        <path
+          d="M13 22.5L19.5 29L31 16"
+          stroke="#49B87D"
+          stroke-width="2.8"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
       </svg>
     </div>
 
@@ -330,7 +338,7 @@
 
     <div class="divider"></div>
 
-    <!-- Next steps -->
+    <!-- Steps -->
     <ul class="steps">
       <li>
         <div class="step-num">1</div>
@@ -352,23 +360,27 @@
         <div class="step-num">3</div>
         <div class="step-text">
           <strong>Start exploring</strong>
-          <span>Connect with tutors, charities, and accessible places near you.</span>
+          <span>
+            Connect with tutors, charities, and accessible places near you.
+          </span>
         </div>
       </li>
     </ul>
-
-    <!-- Footer -->
-    <p class="footer-note">
-      Didn't create an account?
-      <a href="mailto:support@ableplus.app">Contact Support</a>
-    </p>
 
   </div>
 
   <script>
     /* ── Confetti generator ───────────────────────── */
     (function () {
-      const colors = ['#0B82D2', '#0AC4E0', '#49B87D', '#F0B156', '#096FB3', '#7BD8E8'];
+      const colors = [
+        '#0B82D2',
+        '#0AC4E0',
+        '#49B87D',
+        '#F0B156',
+        '#096FB3',
+        '#7BD8E8'
+      ];
+
       const wrapper = document.getElementById('confetti');
       const count = 55;
 
@@ -377,14 +389,23 @@
 
         el.classList.add('confetti-piece');
 
-        el.style.setProperty('--dur', (2.4 + Math.random() * 2) + 's');
-        el.style.setProperty('--delay', (Math.random() * 1.5) + 's');
+        el.style.setProperty(
+          '--dur',
+          (2.4 + Math.random() * 2) + 's'
+        );
+
+        el.style.setProperty(
+          '--delay',
+          (Math.random() * 1.5) + 's'
+        );
 
         el.style.left = Math.random() * 100 + 'vw';
+
         el.style.width = (7 + Math.random() * 8) + 'px';
         el.style.height = (7 + Math.random() * 8) + 'px';
 
-        el.style.borderRadius = Math.random() > .5 ? '50%' : '2px';
+        el.style.borderRadius =
+          Math.random() > 0.5 ? '50%' : '2px';
 
         el.style.background =
           colors[Math.floor(Math.random() * colors.length)];
